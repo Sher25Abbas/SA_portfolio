@@ -1,0 +1,274 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sher Abbas | AI & Machine Learning Engineer Portfolio</title>
+    Load Tailwind CSS<script src="https://cdn.tailwindcss.com"></script>
+    Load Lucide Icons<script src="https://unpkg.com/lucide@latest"></script>
+    Configure Tailwind to use the 'Inter' font and custom colors<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#0f172a', // Dark Blue/Slate for background
+                        'secondary': '#f8fafc', // Light text
+                        'accent': '#38bdf8', // Light Blue/Sky for accents
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* General styling for the Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 4px;
+        }
+        /* Style for the gallery items */
+        .project-card-link {
+            display: block; /* Make the whole card clickable */
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .project-card-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation --><header class="sticky top-0 z-50 bg-primary/95 backdrop-blur-sm shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <!-- Logo/Name --><a href="#hero" class="text-2xl font-bold text-accent tracking-widest">SHER ABBAS | AI Engineer</a>
+            <!-- Navigation Links --><nav class="hidden md:flex space-x-8">
+                <a href="#gallery" class="text-secondary hover:text-accent transition duration-200 font-medium">Projects</a>
+                <a href="#about" class="text-secondary hover:text-accent transition duration-200 font-medium">About</a>
+                <a href="#contact" class="text-secondary hover:text-accent transition duration-200 font-medium">Contact</a>
+            </nav>
+            <!-- Mobile Menu Button --><button id="mobile-menu-btn" class="md:hidden text-secondary p-2 rounded-lg hover:bg-slate-800 transition">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu (Hidden by default) --><div id="mobile-menu" class="hidden md:hidden bg-primary shadow-lg pb-2">
+            <a href="#gallery" class="block px-4 py-2 text-secondary hover:bg-slate-800 font-medium border-t border-slate-700">Projects</a>
+            <a href="#about" class="block px-4 py-2 text-secondary hover:bg-slate-800 font-medium">About</a>
+            <a href="#contact" class="block px-4 py-2 text-secondary hover:bg-slate-800 font-medium">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section --><section id="hero" class="relative pt-24 pb-32 bg-primary overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold mb-4 leading-tight">
+                    <span class="block text-7xl">Building Intelligence models</span>
+                    <span class="block text-accent">For the Future</span>
+                </h1>
+                <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-10">
+                    I specialize in developing scalable machine learning models and intelligent software solutions across various domains, including healthcare, finance, and computer vision.
+                </p>
+                <a href="#gallery" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-primary bg-accent hover:bg-sky-400 transition duration-300 shadow-lg shadow-accent/50">
+                    View Projects
+                    <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                </a>
+            </div>
+            <!-- Abstract background shape --><div class="absolute inset-0 opacity-10">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="grad1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                            <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0f172a;stop-opacity:0.2" />
+                        </radialGradient>
+                    </defs>
+                    <rect width="100" height="100" fill="url(#grad1)" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- Gallery Section --><section id="gallery" class="py-20 sm:py-24 bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-4 text-secondary">My AI Projects & Solutions</h2>
+                <p class="text-center text-slate-400 mb-12 max-w-3xl mx-auto">
+                    A selection of deployed models and enterprise-level applications leveraging deep learning, computer vision, and NLP to solve real-world problems.
+                </p>
+
+                <!-- Gallery Grid --><div id="project-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Projects will be inserted here by JavaScript --><div class="text-center p-8">
+                        <i data-lucide="loader" class="animate-spin w-8 h-8 mx-auto text-accent"></i>
+                        <p class="mt-2 text-slate-400">Loading projects...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section --><section id="about" class="py-20 sm:py-24 bg-primary">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-12 items-center">
+                <!-- Profile Image (Placeholder) --><div class="md:col-span-1 flex justify-center">
+                    <img src="my_photo.jpg"
+                         alt="AI Engineer Profile"
+                         class="rounded-xl object-cover w-full h-auto max-w-xs shadow-2xl shadow-slate-900/50">
+                </div>
+                <!-- About Content --><div class="md:col-span-2">
+                    <span class="text-accent font-semibold text-sm uppercase tracking-wider">Meet the Engineer</span>
+                    <h2 class="text-4xl font-bold mb-6 text-secondary mt-2">Hi, I'm Sher Abbas.</h2>
+                    <p class="text-slate-400 mb-4 leading-relaxed">
+                        I am an accomplished AI Engineer and Machine Learning specialist with a focus on building, deploying, and maintaining high-performance predictive and generative models. My expertise spans Natural Language Processing (NLP), Computer Vision, and scalable cloud infrastructure (MLOps).
+                    </p>
+                    <p class="text-slate-400 leading-relaxed">
+                        I thrive on transforming complex business problems—from fraud detection in finance to process automation in healthcare—into robust, data-driven software solutions. I am committed to leveraging AI to create measurable impact and efficiency.
+                    </p>
+                    <div class="mt-8 flex space-x-4">
+                        <!-- Updated icons for an AI Engineer --><i data-lucide="cpu" class="w-6 h-6 text-accent" title="Machine Learning"></i>
+                        <i data-lucide="code" class="w-6 h-6 text-accent" title="Software Development"></i>
+                        <i data-lucide="git-branch" class="w-6 h-6 text-accent" title="MLOps & Deployment"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section --><section id="contact" class="py-20 sm:py-24 bg-slate-900">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold text-secondary mb-4">Let's Connect</h2>
+                <p class="text-slate-400 mb-10">
+                    Interested in discussing a project, potential collaboration, or learning more about my work? Get in touch!
+                </p>
+                <div class="space-y-4">
+                    <a href="mailto:sherabbasr25@gmail.com" class="block text-xl text-accent hover:text-sky-400 transition duration-200">
+                        <i data-lucide="mail" class="inline-block w-5 h-5 mr-2"></i> sherabbasr25@gmail.com
+                    </a>
+                    <a href="tel:+923152325325" class="block text-xl text-slate-300 hover:text-accent transition duration-200">
+                        <i data-lucide="phone" class="inline-block w-5 h-5 mr-2"></i> (+92) 3152325325
+                    </a>
+                </div>
+                <div class="mt-10 flex justify-center space-x-6">
+                    <a href="https://linkedin.com/in/sherabbasai" target="_blank" class="text-slate-400 hover:text-accent transition duration-200" title="LinkedIn">
+                        <i data-lucide="linkedin" class="w-7 h-7"></i>
+                    </a>
+                    <a href="https://github.com/SherAbbas" target="_blank" class="text-slate-400 hover:text-accent transition duration-200" title="GitHub">
+                        <i data-lucide="github" class="w-7 h-7"></i>
+                    </a>
+                    </a>
+                    <!-- WhatsApp Link Added Here --><a href="https://wa.me/+923152325325" target="_blank" class="text-slate-400 hover:text-accent transition duration-200" title="WhatsApp">
+                        <i data-lucide="message-square" class="w-7 h-7"></i>
+                    </a>
+    
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer --><footer class="bg-primary border-t border-slate-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-500">
+            <p>&copy; <span id="current-year"></span> Sher Abbas | AI Engineer Portfolio. All rights reserved.</p>
+            <p class="mt-2 text-xs">Crafted with <span class="text-red-500">&hearts;</span> and Sher abbas code.</p>
+        </div>
+    </footer>
+
+
+    <!-- JavaScript --><script>
+        // Data for the AI Engineer projects. UPDATE these project_link URLs to your actual GitHub or live demo links!
+        // IMPORTANT: Update the 'url' for each project to the EXACT filename (including .jpg or .png) 
+        // that is in the SAME FOLDER as your portfolio.html file.
+        const MOCK_PROJECTS = [
+            { 
+                title: "Chatbot for Hospital", 
+                category: "NLP/Healthcare", 
+                url: "chatbot.png", // <--- یہاں اپنی تصویر کا صحیح فائل نام (مثلاً chatbot_hospital.png)
+                project_link: "https://github.com/SherAbbas/HospitalChatbot-NLP-Code" 
+            },
+            { 
+                title: "Fruad Detection Software", 
+                category: "Fintech/MLOps", 
+                url: "AI-fruad.png", // <--- یہاں اپنی تصویر کا صحیح فائل نام
+                project_link: "https://github.com/SherAbbas/AIPaymentsFraud" 
+            },
+            { 
+                title: "Speed of Vehicles Checker", 
+                category: "Computer Vision", 
+                url: "speed-Ai.png", // <--- یہاں اپنی تصویر کا صحیح فائل نام
+                project_link: "https://live-demo.sherabbas.com/speed-checker" 
+            },
+            // { 
+            //     title: "AI Websites Generator", 
+            //     category: "Generative AI/Web Dev", 
+            //     url: "Ai-Cont-crete.png", // <--- یہاں اپنی تصویر کا صحیح فائل نام
+            //     project_link: "https://github.com/SherAbbas/WebGen-ML" 
+            // },
+            { 
+                title: "Images & Resumes Generator", 
+                category: "Generative AI/ML", 
+                url: "Ai-Cont-crete.png", // <--- یہاں اپنی تصویر کا صحیح فائل نام
+                project_link: "https://live-demo.sherabbas.com/content-generator" 
+            },
+        ];
+
+        // --- Core Functions ---
+
+        /**
+         * Renders the mock project data into the gallery grid.
+         */
+        function renderGallery() {
+            const gallery = document.getElementById('project-gallery');
+            if (!gallery) return;
+
+            // Clear the "Loading" message
+            gallery.innerHTML = '';
+
+            MOCK_PROJECTS.forEach(project => {
+                const html = `
+                    <a href="${project.project_link}" target="_blank" class="project-card-link bg-slate-800 rounded-lg overflow-hidden shadow-xl text-white">
+                        <img src="${project.url}" alt="${project.title}" class="w-full h-64 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-secondary truncate">${project.title}</h3>
+                            <p class="text-sm text-accent">${project.category}</p>
+                        </div>
+                    </a>
+                `;
+                gallery.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        // --- Event Listeners and Initial Setup ---
+
+        window.onload = function() {
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // Render the project gallery
+            renderGallery();
+
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        };
+    </script>
+
+</body>
+</html>
